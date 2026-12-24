@@ -1,0 +1,110 @@
+{
+  "titular": "25 tablas. ¿Se entiende algo?",
+  "veredicto": "skill",
+  "aFavor": "Agrupa por tema y aísla cada tabla",
+  "enContra": "Con 25 tablas aún quedan líneas largas",
+  "descripcion": "Le pedí a Claude el mismo diagrama de base de datos dos veces: sin skill y con Archify. Todos los archivos están en el repo del perfil. ¿Qué skill pongo a prueba ahora?",
+  "hashtags": [
+    "#claude",
+    "#basededatos",
+    "#sql",
+    "#programacion",
+    "#ingenieriadesoftware"
+  ],
+  "escenas": [
+    {
+      "tipo": "gancho",
+      "emocion": "sorpresa",
+      "voz": "¡Mira este enredo! Le pedí a Claude un diagrama de base de datos, y me salió esto. Ahora... ¡mira el otro!"
+    },
+    {
+      "tipo": "reto",
+      "emocion": "calma",
+      "voz": "Es el módulo de ventas de una base conocida. 25 tablas, con todas sus llaves."
+    },
+    {
+      "tipo": "sin",
+      "emocion": "frustracion",
+      "voz": "A ver, sin skill. Uy... ¿y estas líneas? ¡Cruzan toda la pantalla! Y acá, ¡siete se amontonan en la misma tabla! ¿Cuál es cuál? Ni idea.",
+      "foco": [
+        {
+          "x": 0.78,
+          "y": 0.5,
+          "zoom": 1.7,
+          "cuando": "estas líneas"
+        },
+        {
+          "x": 0.312,
+          "y": 0.662,
+          "zoom": 2.9,
+          "w": 0.075,
+          "h": 0.035,
+          "cuando": "siete se amontonan"
+        }
+      ]
+    },
+    {
+      "tipo": "proceso",
+      "emocion": "intriga",
+      "voz": "Ahora, lo mismo con Archify. Primero ordena las tablas... revisa que todo encaje... y recién entrega."
+    },
+    {
+      "tipo": "con",
+      "emocion": "alegria",
+      "voz": "¡Guau! ¿Viste eso? Cada tema tiene su propio color. Pedidos acá, ¡y pagos al costado! Y cada llave, bien marcada.",
+      "foco": [
+        {
+          "x": 0.575,
+          "y": 0.29,
+          "zoom": 2,
+          "w": 0.135,
+          "h": 0.4,
+          "cuando": "Pedidos"
+        },
+        {
+          "x": 0.735,
+          "y": 0.33,
+          "zoom": 2,
+          "w": 0.145,
+          "h": 0.48,
+          "cuando": "pagos"
+        },
+        {
+          "x": 0.53,
+          "y": 0.16,
+          "zoom": 3,
+          "cuando": "cada llave, bien"
+        }
+      ]
+    },
+    {
+      "tipo": "uso",
+      "emocion": "complicidad",
+      "voz": "Pero lo mejor viene ahora. Tocas una tabla, ¡y se apaga todo lo demás! Solo queda lo que se conecta con ella. ¿Y en modo oscuro? ¡También se puede!",
+      "clics": [
+        "Enfocar SalesOrderHeader, Entidad",
+        "Cambiar tema de color"
+      ]
+    },
+    {
+      "tipo": "comparar",
+      "emocion": "alegria",
+      "voz": "Así estaba antes. ¡Y mira cómo quedó!"
+    },
+    {
+      "tipo": "rondas",
+      "emocion": "sorpresa",
+      "voz": "¿Y solo hace bases de datos? ¡Para nada! Mira esta arquitectura. ¡Y mira este flujo!"
+    },
+    {
+      "tipo": "veredicto",
+      "emocion": "intriga",
+      "voz": "Entonces... ¿será skill, o será humo? Para mí, ¡es skill! Ojo: con tantas tablas, todavía quedan líneas largas. Pero ahora sí se entiende."
+    },
+    {
+      "tipo": "cierre",
+      "emocion": "complicidad",
+      "voz": "Todos los archivos están en el link de mi perfil. ¿Qué skill pongo a prueba ahora? ¡Te leo en los comentarios!"
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "skill-o-humo",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Pruebo skills de Claude de verdad: mismo prompt, sin skill y con skill. Tu decides si es skill o es humo.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "voz": "node scripts/voz.mjs",
+    "tiktok": "node scripts/tiktok.mjs",
+    "enlace": "node scripts/enlace.mjs",
+    "revisar": "node scripts/revisar.mjs",
+    "estudio": "remotion studio src/index.ts",
+    "test": "node --test"
+  },
+  "dependencies": {
+    "@fontsource-variable/gabarito": "^5.3.1",
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/renderer": "4.0.551",
+    "cross-spawn": "^8.0.0",
+    "marked": "^18.4.4",
+    "puppeteer-core": "^26.3.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "4.0.551"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}

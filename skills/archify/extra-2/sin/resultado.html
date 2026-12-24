@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Flujo de Matrícula</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 24px; color: #2d3748; }
+  h1 { text-align: center; }
+  .mermaid { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.08); text-align: center; }
+</style>
+</head>
+<body>
+<h1>Flujo de Matrícula</h1>
+<div class="mermaid">
+flowchart TD
+    A[Alumno elige cursos] --> B{¿Cumple prerrequisitos y créditos?}
+    B -- No --> C[Corregir lista de cursos]
+    C --> A
+    B -- Sí --> D{¿Hay cupo en la sección?}
+    D -- No --> C
+    D -- Sí --> E[Separar cupo]
+    E --> F[Pagar matrícula]
+    F --> G{¿Pago exitoso?}
+    G -- No --> F
+    G -- Sí --> H[Confirmar matrícula y enviar horario]
+</div>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+</body>
+</html>

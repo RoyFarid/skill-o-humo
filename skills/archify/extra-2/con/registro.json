@@ -1,0 +1,20 @@
+{
+  "origen": "piloto hecho a mano en un chat con Claude; no es una corrida automática aislada",
+  "prompt": "Usa la skill archify. Dibuja el flujo de matrícula de un alumno: elige cursos, se revisan requisitos, se separa el cupo, paga y se confirma. Guárdalo en resultado.html",
+  "modelo": null,
+  "segundos": null,
+  "archivo": "resultado.html",
+  "medida": {
+    "ancho": 1280,
+    "alto": 1318,
+    "cortada": false
+  },
+  "pasos": [
+    "Read(SKILL.md)",
+    "$ node bin/archify.mjs guide --draft workflow",
+    "Write(candidate.json)",
+    "$ node bin/archify.mjs finalize workflow candidate.json resultado.html",
+    "validate:pass deliver:pass check:pass browser-check:pass"
+  ],
+  "clicables": []
+}

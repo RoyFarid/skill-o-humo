@@ -1,0 +1,38 @@
+{
+  "canal": "@skillohumo",
+  "repoPublico": "github.com/RoyFarid/skill-o-humo",
+  "voz": {
+    "url": "http://localhost:3900",
+    "modelo": "supertonic3",
+    "voz": "M1",
+    "idioma": "es",
+    "velocidad": 1.08,
+    "pausas": 1,
+    "tomas": 8,
+    "verificar": true,
+    "comandoInicio": "",
+    "dirigir": false
+  },
+  "claude": {
+    "modelo": "",
+    "minutosMaximo": 15,
+    "herramientas": [
+      "Read",
+      "Write",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Skill",
+      "Bash(node *)",
+      "Bash(npx *)",
+      "Bash(python *)",
+      "Bash(python3 *)"
+    ]
+  },
+  "navegador": "",
+  "pronunciacion": {
+    "Claude": "Clod",
+    "Archify": "Árchifai",
+    "HTML": "hache te eme ele"
+  }
+}

@@ -1,0 +1,21 @@
+# VoiceStudio en Docker con tarjeta NVIDIA. Lo enciende: npm run voz
+# Solo se abre desde esta computadora (127.0.0.1).
+name: skill-o-humo-voz
+services:
+  voz:
+    image: ghcr.io/debpalash/voicestudio:stable
+    ports: ["127.0.0.1:3900:3900"]
+    volumes: ["datos:/app/omnivoice_data"]
+    environment:
+      HF_HOME: /app/omnivoice_data/huggingface
+      OMNIVOICE_DATA_DIR: /app/omnivoice_data
+      OMNIVOICE_SERVER_MODE: "1"
+      OMNIVOICE_ANALYTICS_DISABLED: "1"
+      OMNIVOICE_API_KEY: ${VOICESTUDIO_API_KEY:?corre "npm run voz" para crear la clave}
+    deploy:
+      resources:
+        reservations:
+          devices: [{driver: nvidia, count: 1, capabilities: [gpu]}]
+    restart: "no"
+volumes:
+  datos:

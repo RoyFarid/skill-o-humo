@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>ER AdventureWorks Ventas</title>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 24px; color: #2d3748; }
+  h1 { text-align: center; }
+  .mermaid { background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.08); text-align: center; }
+</style>
+</head>
+<body>
+<h1>AdventureWorks - Módulo de Ventas</h1>
+<div class="mermaid">
+erDiagram
+    Person ||--o{ Employee : "BusinessEntityID"
+    Employee ||--o{ SalesPerson : "BusinessEntityID"
+    SalesTerritory ||--o{ SalesPerson : "TerritoryID"
+    SalesPerson ||--o{ SalesPersonQuotaHistory : "BusinessEntityID"
+    SalesPerson ||--o{ SalesTerritoryHistory : "BusinessEntityID"
+    SalesTerritory ||--o{ SalesTerritoryHistory : "TerritoryID"
+    Person ||--o{ Customer : "PersonID"
+    Store ||--o{ Customer : "StoreID"
+    SalesTerritory ||--o{ Customer : "TerritoryID"
+    SalesPerson ||--o{ Store : "SalesPersonID"
+    Customer ||--o{ SalesOrderHeader : "CustomerID"
+    SalesPerson ||--o{ SalesOrderHeader : "SalesPersonID"
+    SalesTerritory ||--o{ SalesOrderHeader : "TerritoryID"
+    Address ||--o{ SalesOrderHeader : "BillToAddressID"
+    Address ||--o{ SalesOrderHeader : "ShipToAddressID"
+    CreditCard ||--o{ SalesOrderHeader : "CreditCardID"
+    CurrencyRate ||--o{ SalesOrderHeader : "CurrencyRateID"
+    SalesOrderHeader ||--o{ SalesOrderDetail : "SalesOrderID"
+    SpecialOfferProduct ||--o{ SalesOrderDetail : "SpecialOfferID"
+    SalesOrderHeader ||--o{ SalesOrderHeaderSalesReason : "SalesOrderID"
+    SalesReason ||--o{ SalesOrderHeaderSalesReason : "SalesReasonID"
+    SpecialOffer ||--o{ SpecialOfferProduct : "SpecialOfferID"
+    Product ||--o{ SpecialOfferProduct : "ProductID"
+    Product ||--o{ ShoppingCartItem : "ProductID"
+    Person ||--o{ PersonCreditCard : "BusinessEntityID"
+    CreditCard ||--o{ PersonCreditCard : "CreditCardID"
+    Currency ||--o{ CurrencyRate : "FromCurrencyCode"
+    Currency ||--o{ CurrencyRate : "ToCurrencyCode"
+    CountryRegion ||--o{ SalesTerritory : "CountryRegionCode"
+    StateProvince ||--o{ Address : "StateProvinceID"
+    CountryRegion ||--o{ StateProvince : "CountryRegionCode"
+    SalesTerritory ||--o{ StateProvince : "TerritoryID"
+    StateProvince ||--o{ SalesTaxRate : "StateProvinceID"
+    CountryRegion ||--o{ CountryRegionCurrency : "CountryRegionCode"
+    Currency ||--o{ CountryRegionCurrency : "CurrencyCode"
+    Person {
+        int BusinessEntityID PK
+        nvarchar FirstName 
+        nvarchar LastName 
+    }
+    Employee {
+        int BusinessEntityID PK,FK
+        nvarchar JobTitle 
+        date HireDate 
+    }
+    SalesPerson {
+        int BusinessEntityID PK,FK
+        int TerritoryID FK
+        money SalesQuota 
+        money Bonus 
+    }
+    SalesPersonQuotaHistory {
+        int BusinessEntityID PK,FK
+        datetime QuotaDate PK
+        money SalesQuota 
+    }
+    SalesTerritoryHistory {
+        int BusinessEntityID PK,FK
+        int TerritoryID PK,FK
+        datetime StartDate PK
+    }
+    Customer {
+        int CustomerID PK
+        int PersonID FK
+        int StoreID FK
+        int TerritoryID FK
+    }
+    Store {
+        int BusinessEntityID PK
+        nvarchar Name 
+        int SalesPersonID FK
+    }
+    SalesOrderHeader {
+        int SalesOrderID PK
+        int CustomerID FK
+        int SalesPersonID FK
+        int TerritoryID FK
+        int BillToAddressID FK
+        int ShipToAddressID FK
+        int CreditCardID FK
+        int CurrencyRateID FK
+    }
+    SalesOrderDetail {
+        int SalesOrderDetailID PK
+        int SalesOrderID PK,FK
+        int SpecialOfferID FK
+        int ProductID FK
+        smallint OrderQty 
+    }
+    SalesOrderHeaderSalesReason {
+        int SalesOrderID PK,FK
+        int SalesReasonID PK,FK
+    }
+    SalesReason {
+        int SalesReasonID PK
+        nvarchar Name 
+    }
+    SpecialOfferProduct {
+        int SpecialOfferID PK,FK
+        int ProductID PK,FK
+    }
+    SpecialOffer {
+        int SpecialOfferID PK
+        nvarchar Description 
+        smallmoney DiscountPct 
+    }
+    Product {
+        int ProductID PK
+        nvarchar Name 
+        money ListPrice 
+    }
+    ShoppingCartItem {
+        int ShoppingCartItemID PK
+        int ProductID FK
+        int Quantity 
+    }
+    CreditCard {
+        int CreditCardID PK
+        nvarchar CardType 
+        nvarchar CardNumber UK
+    }
+    PersonCreditCard {
+        int BusinessEntityID PK,FK
+        int CreditCardID PK,FK
+    }
+    CurrencyRate {
+        int CurrencyRateID PK
+        nchar FromCurrencyCode FK
+        nchar ToCurrencyCode FK
+        money AverageRate 
+    }
+    Currency {
+        nchar CurrencyCode PK
+        nvarchar Name 
+    }
+    SalesTerritory {
+        int TerritoryID PK
+        nvarchar Name 
+        nvarchar CountryRegionCode FK
+    }
+    Address {
+        int AddressID PK
+        nvarchar City 
+        int StateProvinceID FK
+    }
+    StateProvince {
+        int StateProvinceID PK
+        nvarchar Name 
+        nvarchar CountryRegionCode FK
+        int TerritoryID FK
+    }
+    SalesTaxRate {
+        int SalesTaxRateID PK
+        int StateProvinceID FK
+        smallmoney TaxRate 
+    }
+    CountryRegion {
+        nvarchar CountryRegionCode PK
+        nvarchar Name 
+    }
+    CountryRegionCurrency {
+        nvarchar CountryRegionCode PK,FK
+        nchar CurrencyCode PK,FK
+    }
+</div>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'default' });</script>
+</body>
+</html>

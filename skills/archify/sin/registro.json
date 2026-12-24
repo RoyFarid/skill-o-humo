@@ -1,0 +1,16 @@
+{
+  "origen": "piloto hecho a mano en un chat con Claude; no es una corrida automática aislada",
+  "prompt": "Dibuja el diagrama entidad-relación del módulo de ventas de AdventureWorks: tablas, columnas clave y todas las llaves foráneas. Guárdalo en resultado.html",
+  "modelo": null,
+  "segundos": null,
+  "archivo": "resultado.html",
+  "medida": {
+    "ancho": 1280,
+    "alto": 972,
+    "cortada": false
+  },
+  "pasos": [
+    "Write(resultado.html)"
+  ],
+  "clicables": []
+}

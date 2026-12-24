@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arquitectura - App de Delivery</title>
+<style>
+  body { font-family: 'Segoe UI', Arial, sans-serif; background: #f5f7fa; margin: 0; padding: 40px; color: #2d3748; }
+  h1 { text-align: center; margin-bottom: 8px; }
+  p.sub { text-align: center; color: #718096; margin-bottom: 32px; }
+  .wrap { max-width: 1100px; margin: 0 auto; background: #fff; border-radius: 12px; padding: 24px; box-shadow: 0 4px 16px rgba(0,0,0,.08); }
+  svg { width: 100%; height: auto; }
+  .box { rx: 10; stroke-width: 2; }
+  .t { font-size: 16px; font-weight: 600; text-anchor: middle; }
+  .s { font-size: 12px; fill: #4a5568; text-anchor: middle; }
+  .l { font-size: 12px; fill: #4a5568; text-anchor: middle; }
+</style>
+</head>
+<body>
+<h1>🛵 Arquitectura de la App de Delivery</h1>
+<p class="sub">Flujo entre clientes, motorizados y servicios</p>
+<div class="wrap">
+<svg viewBox="0 0 1000 560">
+  <defs><marker id="a" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><polygon points="0 0,10 4,0 8" fill="#718096"/></marker></defs>
+  <g stroke="#718096" stroke-width="2" marker-end="url(#a)" fill="none">
+    <line x1="230" y1="90" x2="400" y2="220"/>
+    <line x1="770" y1="90" x2="600" y2="220"/>
+    <line x1="400" y1="260" x2="230" y2="260"/>
+    <line x1="500" y1="290" x2="500" y2="430"/>
+    <line x1="600" y1="260" x2="770" y2="260"/>
+    <line x1="870" y1="290" x2="870" y2="430"/>
+    <line x1="870" y1="430" x2="230" y2="100"/>
+    <line x1="870" y1="430" x2="870" y2="120"/>
+  </g>
+  <rect class="box" x="30" y="60" width="200" height="60" fill="#ebf8ff" stroke="#4299e1"/><text class="t" x="130" y="87">📱 App Cliente</text><text class="s" x="130" y="106">iOS / Android</text>
+  <rect class="box" x="770" y="60" width="200" height="60" fill="#ebf8ff" stroke="#4299e1"/><text class="t" x="870" y="87">🛵 App Motorizado</text><text class="s" x="870" y="106">iOS / Android</text>
+  <rect class="box" x="400" y="220" width="200" height="70" fill="#f0fff4" stroke="#48bb78"/><text class="t" x="500" y="250">⚙️ API de Pedidos</text><text class="s" x="500" y="271">REST</text>
+  <rect class="box" x="30" y="230" width="200" height="60" fill="#faf5ff" stroke="#9f7aea"/><text class="t" x="130" y="257">💜 Pagos Yape</text><text class="s" x="130" y="276">Pasarela externa</text>
+  <rect class="box" x="400" y="430" width="200" height="60" fill="#fffaf0" stroke="#ed8936"/><text class="t" x="500" y="457">🗄️ Base de Datos</text><text class="s" x="500" y="476">PostgreSQL</text>
+  <rect class="box" x="770" y="230" width="200" height="60" fill="#fff5f5" stroke="#f56565"/><text class="t" x="870" y="257">📬 Cola de Pedidos</text><text class="s" x="870" y="276">RabbitMQ</text>
+  <rect class="box" x="770" y="430" width="200" height="60" fill="#fffff0" stroke="#ecc94b"/><text class="t" x="870" y="457">🔔 Notificaciones</text><text class="s" x="870" y="476">Push (FCM)</text>
+  <text class="l" x="290" y="170">Crea pedido</text><text class="l" x="710" y="170">Actualiza estado</text>
+  <text class="l" x="315" y="250">Cobro</text><text class="l" x="545" y="365">Guarda</text><text class="l" x="685" y="250">Encola</text><text class="l" x="905" y="365">Evento</text>
+</svg>
+</div>
+</body>
+</html>

@@ -1,0 +1,18 @@
+{"schema_version":1,"diagram_type":"architecture","meta":{"title":"App de delivery: del pedido a la puerta","locale":"es","output":"resultado.html","quality_profile":"showcase"},"layout":{"mode":"auto"},
+"components":[
+{"id":"cliente","type":"frontend","label":"App del cliente","sublabel":"Pide y sigue su pedido","icon":"mobile"},
+{"id":"api","type":"backend","label":"API de pedidos","sublabel":"Valida y coordina"},
+{"id":"yape","type":"external","label":"Yape","sublabel":"Cobro del pedido"},
+{"id":"db","type":"database","label":"Base de datos","sublabel":"Pedidos y estados"},
+{"id":"cola","type":"messagebus","label":"Cola de pedidos","sublabel":"Pedidos pagados"},
+{"id":"push","type":"backend","label":"Notificaciones","sublabel":"Push a ambos","icon":"bell"},
+{"id":"moto","type":"frontend","label":"App del motorizado","sublabel":"Acepta y entrega","icon":"mobile"}],
+"connections":[
+{"id":"c1","from":"cliente","to":"api","label":"Crea pedido","variant":"emphasis"},
+{"id":"c2","from":"api","to":"yape","label":"Pide el cobro"},
+{"id":"c3","from":"api","to":"db","label":"Guarda estado","variant":"emphasis"},
+{"id":"c4","from":"api","to":"cola","label":"Solo si pagó","variant":"emphasis"},
+{"id":"c5","from":"cola","to":"push","label":"Pedido listo","variant":"dashed"},
+{"id":"c6","from":"push","to":"moto","label":"Nuevo pedido"},
+{"id":"c7","from":"moto","to":"api","label":"Marca entregado"}],
+"cards":[{"dot":"amber","title":"Si el pago falla","items":["El pedido no entra a la cola y ningún motorizado lo ve."]},{"dot":"emerald","title":"Entrega","items":["El motorizado marca entregado y la API actualiza el estado."]}]}

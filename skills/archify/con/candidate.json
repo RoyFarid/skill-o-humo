@@ -1,0 +1,939 @@
+{
+ "schema_version": 1,
+ "diagram_type": "erd",
+ "meta": {
+  "title": "AdventureWorks: ventas",
+  "locale": "es",
+  "output": "resultado.html",
+  "quality_profile": "standard"
+ },
+ "layout": {
+  "mode": "grid",
+  "gapX": 84,
+  "gapY": 40
+ },
+ "entities": [
+  {
+   "id": "Person",
+   "label": "Person",
+   "tag": "Personas",
+   "row": 0,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "FirstName",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "LastName",
+     "type": "nvarchar(50)"
+    }
+   ]
+  },
+  {
+   "id": "Employee",
+   "label": "Employee",
+   "tag": "Personas",
+   "row": 1,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "Person.BusinessEntityID"
+    },
+    {
+     "name": "JobTitle",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "HireDate",
+     "type": "date"
+    }
+   ]
+  },
+  {
+   "id": "SalesPerson",
+   "label": "SalesPerson",
+   "tag": "Vendedores",
+   "row": 2,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "Employee.BusinessEntityID"
+    },
+    {
+     "name": "TerritoryID",
+     "type": "int",
+     "key": "fk",
+     "references": "SalesTerritory.TerritoryID"
+    },
+    {
+     "name": "SalesQuota",
+     "type": "money"
+    },
+    {
+     "name": "Bonus",
+     "type": "money"
+    }
+   ]
+  },
+  {
+   "id": "SalesPersonQuotaHistory",
+   "label": "SalesPersonQuotaHistory",
+   "tag": "Vendedores",
+   "row": 3,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SalesPerson.BusinessEntityID"
+    },
+    {
+     "name": "QuotaDate",
+     "type": "datetime",
+     "key": "pk"
+    },
+    {
+     "name": "SalesQuota",
+     "type": "money"
+    }
+   ]
+  },
+  {
+   "id": "SalesTerritoryHistory",
+   "label": "SalesTerritoryHistory",
+   "tag": "Vendedores",
+   "row": 4,
+   "col": 0,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SalesPerson.BusinessEntityID"
+    },
+    {
+     "name": "TerritoryID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SalesTerritory.TerritoryID"
+    },
+    {
+     "name": "StartDate",
+     "type": "datetime",
+     "key": "pk"
+    }
+   ]
+  },
+  {
+   "id": "Customer",
+   "label": "Customer",
+   "tag": "Clientes",
+   "row": 0,
+   "col": 1,
+   "attributes": [
+    {
+     "name": "CustomerID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "PersonID",
+     "type": "int",
+     "key": "fk",
+     "references": "Person.BusinessEntityID"
+    },
+    {
+     "name": "StoreID",
+     "type": "int",
+     "key": "fk",
+     "references": "Store.BusinessEntityID"
+    },
+    {
+     "name": "TerritoryID",
+     "type": "int",
+     "key": "fk",
+     "references": "SalesTerritory.TerritoryID"
+    }
+   ]
+  },
+  {
+   "id": "Store",
+   "label": "Store",
+   "tag": "Clientes",
+   "row": 1,
+   "col": 1,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "SalesPersonID",
+     "type": "int",
+     "key": "fk",
+     "references": "SalesPerson.BusinessEntityID"
+    }
+   ]
+  },
+  {
+   "id": "SalesOrderHeader",
+   "label": "SalesOrderHeader",
+   "tag": "Pedidos",
+   "row": 0,
+   "col": 3,
+   "attributes": [
+    {
+     "name": "SalesOrderID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "CustomerID",
+     "type": "int",
+     "key": "fk",
+     "references": "Customer.CustomerID"
+    },
+    {
+     "name": "SalesPersonID",
+     "type": "int",
+     "key": "fk",
+     "references": "SalesPerson.BusinessEntityID"
+    },
+    {
+     "name": "TerritoryID",
+     "type": "int",
+     "key": "fk",
+     "references": "SalesTerritory.TerritoryID"
+    },
+    {
+     "name": "BillToAddressID",
+     "type": "int",
+     "key": "fk",
+     "references": "Address.AddressID"
+    },
+    {
+     "name": "ShipToAddressID",
+     "type": "int",
+     "key": "fk",
+     "references": "Address.AddressID"
+    },
+    {
+     "name": "CreditCardID",
+     "type": "int",
+     "key": "fk",
+     "references": "CreditCard.CreditCardID"
+    },
+    {
+     "name": "CurrencyRateID",
+     "type": "int",
+     "key": "fk",
+     "references": "CurrencyRate.CurrencyRateID"
+    }
+   ]
+  },
+  {
+   "id": "SalesOrderDetail",
+   "label": "SalesOrderDetail",
+   "tag": "Pedidos",
+   "row": 1,
+   "col": 3,
+   "attributes": [
+    {
+     "name": "SalesOrderDetailID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "SalesOrderID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SalesOrderHeader.SalesOrderID"
+    },
+    {
+     "name": "SpecialOfferID",
+     "type": "int",
+     "key": "fk",
+     "references": "SpecialOfferProduct.SpecialOfferID"
+    },
+    {
+     "name": "ProductID",
+     "type": "int",
+     "key": "fk",
+     "references": "SpecialOfferProduct.ProductID"
+    },
+    {
+     "name": "OrderQty",
+     "type": "smallint"
+    }
+   ]
+  },
+  {
+   "id": "SalesOrderHeaderSalesReason",
+   "label": "SalesOrderHeaderSalesReason",
+   "tag": "Pedidos",
+   "row": 2,
+   "col": 3,
+   "attributes": [
+    {
+     "name": "SalesOrderID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SalesOrderHeader.SalesOrderID"
+    },
+    {
+     "name": "SalesReasonID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SalesReason.SalesReasonID"
+    }
+   ]
+  },
+  {
+   "id": "SalesReason",
+   "label": "SalesReason",
+   "tag": "Pedidos",
+   "row": 3,
+   "col": 3,
+   "attributes": [
+    {
+     "name": "SalesReasonID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    }
+   ]
+  },
+  {
+   "id": "SpecialOfferProduct",
+   "label": "SpecialOfferProduct",
+   "tag": "Productos",
+   "row": 2,
+   "col": 5,
+   "attributes": [
+    {
+     "name": "SpecialOfferID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "SpecialOffer.SpecialOfferID"
+    },
+    {
+     "name": "ProductID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "Product.ProductID"
+    }
+   ]
+  },
+  {
+   "id": "SpecialOffer",
+   "label": "SpecialOffer",
+   "tag": "Productos",
+   "row": 3,
+   "col": 5,
+   "attributes": [
+    {
+     "name": "SpecialOfferID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "Description",
+     "type": "nvarchar(255)"
+    },
+    {
+     "name": "DiscountPct",
+     "type": "smallmoney"
+    }
+   ]
+  },
+  {
+   "id": "Product",
+   "label": "Product",
+   "tag": "Productos",
+   "row": 0,
+   "col": 5,
+   "attributes": [
+    {
+     "name": "ProductID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "ListPrice",
+     "type": "money"
+    }
+   ]
+  },
+  {
+   "id": "ShoppingCartItem",
+   "label": "ShoppingCartItem",
+   "tag": "Productos",
+   "row": 1,
+   "col": 5,
+   "attributes": [
+    {
+     "name": "ShoppingCartItemID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "ProductID",
+     "type": "int",
+     "key": "fk",
+     "references": "Product.ProductID"
+    },
+    {
+     "name": "Quantity",
+     "type": "int"
+    }
+   ]
+  },
+  {
+   "id": "CreditCard",
+   "label": "CreditCard",
+   "tag": "Pagos",
+   "row": 1,
+   "col": 4,
+   "attributes": [
+    {
+     "name": "CreditCardID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "CardType",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "CardNumber",
+     "type": "nvarchar(25)",
+     "key": "uk"
+    }
+   ]
+  },
+  {
+   "id": "PersonCreditCard",
+   "label": "PersonCreditCard",
+   "tag": "Pagos",
+   "row": 0,
+   "col": 4,
+   "attributes": [
+    {
+     "name": "BusinessEntityID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "Person.BusinessEntityID"
+    },
+    {
+     "name": "CreditCardID",
+     "type": "int",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "CreditCard.CreditCardID"
+    }
+   ]
+  },
+  {
+   "id": "CurrencyRate",
+   "label": "CurrencyRate",
+   "tag": "Pagos",
+   "row": 2,
+   "col": 4,
+   "attributes": [
+    {
+     "name": "CurrencyRateID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "FromCurrencyCode",
+     "type": "nchar(3)",
+     "key": "fk",
+     "references": "Currency.CurrencyCode"
+    },
+    {
+     "name": "ToCurrencyCode",
+     "type": "nchar(3)",
+     "key": "fk",
+     "references": "Currency.CurrencyCode"
+    },
+    {
+     "name": "AverageRate",
+     "type": "money"
+    }
+   ]
+  },
+  {
+   "id": "Currency",
+   "label": "Currency",
+   "tag": "Pagos",
+   "row": 3,
+   "col": 4,
+   "attributes": [
+    {
+     "name": "CurrencyCode",
+     "type": "nchar(3)",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    }
+   ]
+  },
+  {
+   "id": "SalesTerritory",
+   "label": "SalesTerritory",
+   "tag": "Ubicación",
+   "row": 0,
+   "col": 2,
+   "attributes": [
+    {
+     "name": "TerritoryID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "CountryRegionCode",
+     "type": "nvarchar(3)",
+     "key": "fk",
+     "references": "CountryRegion.CountryRegionCode"
+    }
+   ]
+  },
+  {
+   "id": "Address",
+   "label": "Address",
+   "tag": "Ubicación",
+   "row": 1,
+   "col": 2,
+   "attributes": [
+    {
+     "name": "AddressID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "City",
+     "type": "nvarchar(30)"
+    },
+    {
+     "name": "StateProvinceID",
+     "type": "int",
+     "key": "fk",
+     "references": "StateProvince.StateProvinceID"
+    }
+   ]
+  },
+  {
+   "id": "StateProvince",
+   "label": "StateProvince",
+   "tag": "Ubicación",
+   "row": 2,
+   "col": 2,
+   "attributes": [
+    {
+     "name": "StateProvinceID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    },
+    {
+     "name": "CountryRegionCode",
+     "type": "nvarchar(3)",
+     "key": "fk",
+     "references": "CountryRegion.CountryRegionCode"
+    },
+    {
+     "name": "TerritoryID",
+     "type": "int",
+     "key": "fk",
+     "references": "SalesTerritory.TerritoryID"
+    }
+   ]
+  },
+  {
+   "id": "SalesTaxRate",
+   "label": "SalesTaxRate",
+   "tag": "Ubicación",
+   "row": 3,
+   "col": 2,
+   "attributes": [
+    {
+     "name": "SalesTaxRateID",
+     "type": "int",
+     "key": "pk"
+    },
+    {
+     "name": "StateProvinceID",
+     "type": "int",
+     "key": "fk",
+     "references": "StateProvince.StateProvinceID"
+    },
+    {
+     "name": "TaxRate",
+     "type": "smallmoney"
+    }
+   ]
+  },
+  {
+   "id": "CountryRegion",
+   "label": "CountryRegion",
+   "tag": "Ubicación",
+   "row": 4,
+   "col": 2,
+   "attributes": [
+    {
+     "name": "CountryRegionCode",
+     "type": "nvarchar(3)",
+     "key": "pk"
+    },
+    {
+     "name": "Name",
+     "type": "nvarchar(50)"
+    }
+   ]
+  },
+  {
+   "id": "CountryRegionCurrency",
+   "label": "CountryRegionCurrency",
+   "tag": "Pagos",
+   "row": 4,
+   "col": 4,
+   "attributes": [
+    {
+     "name": "CountryRegionCode",
+     "type": "nvarchar(3)",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "CountryRegion.CountryRegionCode"
+    },
+    {
+     "name": "CurrencyCode",
+     "type": "nchar(3)",
+     "key": [
+      "pk",
+      "fk"
+     ],
+     "references": "Currency.CurrencyCode"
+    }
+   ]
+  }
+ ],
+ "relationships": [
+  {
+   "id": "Employee_BusinessEntityID",
+   "from": "Employee",
+   "to": "Person",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesPerson_BusinessEntityID",
+   "from": "SalesPerson",
+   "to": "Employee",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesPerson_TerritoryID",
+   "from": "SalesPerson",
+   "to": "SalesTerritory",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesPersonQuotaHistory_BusinessEntityID",
+   "from": "SalesPersonQuotaHistory",
+   "to": "SalesPerson",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesTerritoryHistory_BusinessEntityID",
+   "from": "SalesTerritoryHistory",
+   "to": "SalesPerson",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesTerritoryHistory_TerritoryID",
+   "from": "SalesTerritoryHistory",
+   "to": "SalesTerritory",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "Customer_PersonID",
+   "from": "Customer",
+   "to": "Person",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "Customer_StoreID",
+   "from": "Customer",
+   "to": "Store",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "Customer_TerritoryID",
+   "from": "Customer",
+   "to": "SalesTerritory",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "Store_SalesPersonID",
+   "from": "Store",
+   "to": "SalesPerson",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_CustomerID",
+   "from": "SalesOrderHeader",
+   "to": "Customer",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_SalesPersonID",
+   "from": "SalesOrderHeader",
+   "to": "SalesPerson",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_TerritoryID",
+   "from": "SalesOrderHeader",
+   "to": "SalesTerritory",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_BillToAddressID",
+   "from": "SalesOrderHeader",
+   "to": "Address",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_ShipToAddressID",
+   "from": "SalesOrderHeader",
+   "to": "Address",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_CreditCardID",
+   "from": "SalesOrderHeader",
+   "to": "CreditCard",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeader_CurrencyRateID",
+   "from": "SalesOrderHeader",
+   "to": "CurrencyRate",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderDetail_SalesOrderID",
+   "from": "SalesOrderDetail",
+   "to": "SalesOrderHeader",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderDetail_SpecialOfferID",
+   "from": "SalesOrderDetail",
+   "to": "SpecialOfferProduct",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeaderSalesReason_SalesOrderID",
+   "from": "SalesOrderHeaderSalesReason",
+   "to": "SalesOrderHeader",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesOrderHeaderSalesReason_SalesReasonID",
+   "from": "SalesOrderHeaderSalesReason",
+   "to": "SalesReason",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SpecialOfferProduct_SpecialOfferID",
+   "from": "SpecialOfferProduct",
+   "to": "SpecialOffer",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SpecialOfferProduct_ProductID",
+   "from": "SpecialOfferProduct",
+   "to": "Product",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "ShoppingCartItem_ProductID",
+   "from": "ShoppingCartItem",
+   "to": "Product",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "PersonCreditCard_BusinessEntityID",
+   "from": "PersonCreditCard",
+   "to": "Person",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "PersonCreditCard_CreditCardID",
+   "from": "PersonCreditCard",
+   "to": "CreditCard",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "CurrencyRate_FromCurrencyCode",
+   "from": "CurrencyRate",
+   "to": "Currency",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "CurrencyRate_ToCurrencyCode",
+   "from": "CurrencyRate",
+   "to": "Currency",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesTerritory_CountryRegionCode",
+   "from": "SalesTerritory",
+   "to": "CountryRegion",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "Address_StateProvinceID",
+   "from": "Address",
+   "to": "StateProvince",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "StateProvince_CountryRegionCode",
+   "from": "StateProvince",
+   "to": "CountryRegion",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "StateProvince_TerritoryID",
+   "from": "StateProvince",
+   "to": "SalesTerritory",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "SalesTaxRate_StateProvinceID",
+   "from": "SalesTaxRate",
+   "to": "StateProvince",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "CountryRegionCurrency_CountryRegionCode",
+   "from": "CountryRegionCurrency",
+   "to": "CountryRegion",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  },
+  {
+   "id": "CountryRegionCurrency_CurrencyCode",
+   "from": "CountryRegionCurrency",
+   "to": "Currency",
+   "fromCardinality": "many",
+   "toCardinality": "one"
+  }
+ ]
+}

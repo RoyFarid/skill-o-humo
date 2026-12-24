@@ -1,0 +1,16 @@
+{"schema_version":2,"diagram_type":"workflow","meta":{"title":"Matrícula de un alumno","locale":"es","output":"resultado.html","quality_profile":"showcase"},"layout":{"mode":"auto"},
+"lanes":[{"id":"alumno","label":"Alumno"},{"id":"sistema","label":"Sistema"},{"id":"caja","label":"Caja"}],
+"mainPath":["elige","valida","cupo","paga","confirma"],
+"nodes":[
+{"id":"elige","lane":"alumno","type":"frontend","label":"Elige cursos","sublabel":"Según su avance"},
+{"id":"valida","lane":"sistema","type":"backend","label":"Revisa requisitos","sublabel":"Prerrequisitos y créditos"},
+{"id":"corrige","lane":"alumno","type":"security","label":"Corrige su lista","sublabel":"Cambia los cursos"},
+{"id":"cupo","lane":"sistema","type":"database","label":"Separa el cupo","sublabel":"En cada sección"},
+{"id":"paga","lane":"caja","type":"external","label":"Paga la matrícula","sublabel":"Banco o tarjeta"},
+{"id":"confirma","lane":"sistema","type":"backend","label":"Confirma matrícula","sublabel":"Envía el horario"}],
+"edges":[
+{"id":"e1","from":"elige","to":"valida","label":"Envía","variant":"emphasis"},
+{"id":"e2","from":"valida","to":"cupo","label":"Cumple","variant":"emphasis"},
+{"id":"e3","from":"valida","to":"corrige","label":"No cumple","variant":"security","role":"error"},
+{"id":"e4","from":"cupo","to":"paga","label":"Hay cupo","variant":"emphasis"},
+{"id":"e5","from":"paga","to":"confirma","label":"Pago hecho","variant":"emphasis"}]}

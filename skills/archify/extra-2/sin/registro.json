@@ -1,0 +1,16 @@
+{
+  "origen": "piloto hecho a mano en un chat con Claude; no es una corrida automática aislada",
+  "prompt": "Dibuja el flujo de matrícula de un alumno: elige cursos, se revisan requisitos, se separa el cupo, paga y se confirma. Guárdalo en resultado.html",
+  "modelo": null,
+  "segundos": null,
+  "archivo": "resultado.html",
+  "medida": {
+    "ancho": 1280,
+    "alto": 1449,
+    "cortada": false
+  },
+  "pasos": [
+    "Write(resultado.html)"
+  ],
+  "clicables": []
+}

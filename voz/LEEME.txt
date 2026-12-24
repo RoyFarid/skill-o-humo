@@ -1,0 +1,3 @@
+Guarda aqui tu grabacion con el nombre "muestra": muestra.m4a, muestra.mp3 o muestra.wav.
+De 15 a 30 segundos, contando algo que te emocione, sin musica ni ruido.
+Este audio no se sube al repo publico.

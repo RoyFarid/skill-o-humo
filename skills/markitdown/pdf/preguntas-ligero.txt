@@ -1,0 +1,10 @@
+1. En la diapositiva "La ruta sur", ¿qué valor aparece en "Costo estimado"?
+2. En la diapositiva "Más puntualidad", ¿qué valor aparece en "Responsable"?
+3. En la diapositiva "Paita", ¿qué valor aparece en "Responsable"?
+4. En la diapositiva "Lurín", ¿qué valor aparece en "Plazo"?
+5. En la diapositiva "El Niño", ¿qué valor aparece en "Plazo"?
+6. En la diapositiva "Los turnos", ¿qué valor aparece en "Responsable"?
+7. En la diapositiva "Los reclamos", ¿qué valor aparece en "Responsable"?
+8. En la diapositiva "El presupuesto", ¿qué valor aparece en "Meta"?
+9. En la diapositiva "Primer trimestre", ¿qué valor aparece en "Meta"?
+10. En la diapositiva "Cuarto trimestre", ¿qué valor aparece en "Responsable"?

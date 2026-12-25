@@ -1,0 +1,127 @@
+{
+  "titular": "¿Ahorra tokens?",
+  "veredicto": "humo",
+  "aFavor": "Con poco texto: 5 veces menos",
+  "enContra": "PDF complejo: 27 % más y 8 respuestas menos",
+  "descripcion": "Le di a Claude Opus 5.6 el mismo PDF dos veces: tal cual y convertido con MarkItDown, de Microsoft. Tres corridas por lado, medidas en Claude Code. El PDF, el examen y los números están en el repo del perfil. ¿Qué pruebo ahora?",
+  "hashtags": [
+    "#claude",
+    "#markitdown",
+    "#inteligenciaartificial",
+    "#programacion",
+    "#pdf"
+  ],
+  "escenas": [
+    {
+      "tipo": "duelo",
+      "emocion": "sorpresa",
+      "voz": "Dicen que MarkItDown, de Microsoft, ahorra tokens. Lo probé con Claude... ¡y gastó más!"
+    },
+    {
+      "tipo": "paginas",
+      "emocion": "calma",
+      "voz": "Armé un PDF bien pesado. 36 páginas, con tablas larguísimas, gráficos, y hasta hojas escaneadas. Y encima, un examen de 25 preguntas.",
+      "foco": [
+        {
+          "cuando": "tablas"
+        },
+        {
+          "cuando": "gráficos"
+        },
+        {
+          "cuando": "hojas escaneadas"
+        },
+        {
+          "cuando": "un examen"
+        }
+      ]
+    },
+    {
+      "tipo": "gastoSin",
+      "emocion": "complicidad",
+      "voz": "Primero le doy el PDF a Claude, sin nada más. Lo lee tal cual, y ocupa el 5.3 % de su memoria. ¿Y el examen? ¡25 de 25!",
+      "foco": [
+        {
+          "cuando": "ocupa"
+        },
+        {
+          "cuando": "25 de 25"
+        }
+      ]
+    },
+    {
+      "tipo": "comando",
+      "emocion": "intriga",
+      "voz": "Ahora, con MarkItDown. Un solo comando... y todo el PDF se vuelve texto. Eso es lo que lee Claude.",
+      "foco": [
+        {
+          "cuando": "todo el PDF"
+        }
+      ]
+    },
+    {
+      "tipo": "gastoCon",
+      "emocion": "frustracion",
+      "voz": "Y mira esto... ¡6.7 %! O sea, 27 % más. ¿Por qué? Porque Claude ve cada página como una foto. Y tanto texto, con tantas tablas, pesa más que las fotos.",
+      "foco": [
+        {
+          "cuando": "6.7"
+        },
+        {
+          "cuando": "27 %"
+        },
+        {
+          "cuando": "Porque Claude"
+        },
+        {
+          "cuando": "pesa más"
+        }
+      ]
+    },
+    {
+      "tipo": "examen",
+      "emocion": "sorpresa",
+      "voz": "¡Y encima perdió 8 respuestas! En gráficos, 0 de 5. En hojas escaneadas, 0 de 3. Como no tienen texto adentro, para él están en blanco.",
+      "foco": [
+        {
+          "cuando": "8 respuestas"
+        },
+        {
+          "cuando": "0 de 5"
+        },
+        {
+          "cuando": "0 de 3"
+        },
+        {
+          "cuando": "para él"
+        }
+      ]
+    },
+    {
+      "tipo": "giro",
+      "emocion": "alegria",
+      "voz": "Pero espera, que hice la misma prueba con otro PDF. También 36 páginas, pero con poquito texto. ¡Y ahí sí! De 4.3 % bajó a 0.8 %. ¡5 veces menos, y sin fallar ninguna!",
+      "foco": [
+        {
+          "cuando": "De 4.3"
+        },
+        {
+          "cuando": "0.8"
+        },
+        {
+          "cuando": "5 veces"
+        }
+      ]
+    },
+    {
+      "tipo": "veredicto",
+      "emocion": "intriga",
+      "voz": "Entonces... ¿será skill, o será humo? Para un PDF complejo, ¡es puro humo! Pero si tu PDF tiene poquito texto, úsalo sin miedo."
+    },
+    {
+      "tipo": "cierre",
+      "emocion": "complicidad",
+      "voz": "El PDF, el examen y todos los números están en el link de mi perfil. ¿Qué pongo a prueba ahora? ¡Te leo en los comentarios!"
+    }
+  ]
+}

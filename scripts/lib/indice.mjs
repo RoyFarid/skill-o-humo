@@ -6,6 +6,12 @@ import {RAIZ, leerJson} from './util.mjs';
 export function actualizarIndice() {
   const S = path.join(RAIZ, 'skills');
   const filas = fs.readdirSync(S).sort().filter((n) => fs.existsSync(path.join(S, n, 'guion.json'))).map((n) => {
+    const [meta0, g0] = ['meta.json', 'guion.json'].map((x) => leerJson(path.join(S, n, x)));
+    if (meta0.tipo === 'medicion') {
+      const r = leerJson(path.join(S, n, 'resultados.json')).complejo;
+      const celda = (x) => `${x.porcentaje} % del contexto, ${Math.min(...x.aciertos)}/${x.total}`;
+      return `| [${n}](skills/${n}) | [${meta0.repo}](https://github.com/${meta0.repo}) | ${celda(r.sin)} | ${celda(r.con)} | ${g0.veredicto === 'skill' ? 'Skill' : 'Humo'} |`;
+    }
     const [meta, g, sin, con] = ['meta.json', 'guion.json', 'sin/registro.json', 'con/registro.json'].map((x) => leerJson(path.join(S, n, x)));
     const nota = con.origen.startsWith('piloto') ? ' (piloto)' : '';
     return `| [${n}](skills/${n})${nota} | [${meta.repo}](https://github.com/${meta.repo}) | [captura](skills/${n}/sin/captura.png) · [archivo](skills/${n}/sin/${sin.archivo}) | [captura](skills/${n}/con/captura.png) · [archivo](skills/${n}/con/${con.archivo}) | ${g.veredicto === 'skill' ? 'Skill' : 'Humo'} |`;

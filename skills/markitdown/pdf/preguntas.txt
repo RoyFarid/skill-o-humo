@@ -1,0 +1,25 @@
+1. ¿Para cuántos pallets tiene capacidad la cámara de atmósfera controlada de Olmos?
+2. ¿Cuántos meses de trabajo estaban planificados originalmente para la obra de Olmos?
+3. ¿Quién lidera el equipo de trazabilidad?
+4. Si se usa la extensión del contrato de Paita, ¿en qué año terminaría?
+5. ¿Cuántos procesos laborales NO fueron calificados como probables?
+6. ¿Cuántas observaciones de la auditoría externa de almacenes quedaban abiertas al 31 de diciembre?
+7. ¿Con cuántos días de aviso debe resolver el contrato el Cliente si lo hace en temporada alta?
+8. ¿Cuántas horas de ruptura de cadena de frío hacen falta para superar el tope de la penalidad?
+9. En el estado de situación financiera, ¿cuál es el importe 2026 de Activos por derecho de uso, en miles de soles?
+10. En el estado de flujos de efectivo, ¿cuál fue el importe 2025 de Obras en almacenes, en miles de soles? Indica el signo.
+11. ¿Cuánto vendió Arequipa en la línea Pesca durante el trimestre 3, en miles de soles?
+12. ¿Qué región vendió más Lácteos en el trimestre 2?
+13. ¿Cuántas cajas hay del código NS-1679?
+14. ¿A qué temperatura se guarda el código NS-2197, en °C?
+15. ¿Qué código tiene más cajas en todo el inventario?
+16. ¿Cuántas puertas tiene el almacén de Sicuani?
+17. ¿Cuántas paradas registra la unidad de placa C3V-629?
+18. En el gráfico de pallets despachados, ¿en qué mes tuvo su pico el Hub Norte?
+19. ¿En cuántos meses el Hub Sur despachó más que el Hub Norte?
+20. ¿En qué mes fue mayor la espera promedio en muelle?
+21. En el mapa de riesgos, ¿qué riesgo tiene nivel alto en la Sierra?
+22. ¿En qué mes se consumió menos energía de la red eléctrica?
+23. En la guía de servicio escaneada, ¿cuál es el importe total, en soles?
+24. ¿Quién fue el técnico responsable de la guía de servicio?
+25. En el acta de inspección, ¿en qué muelle se encontraron las muestras que superaron el límite?

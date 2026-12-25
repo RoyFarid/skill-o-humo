@@ -1,0 +1,52 @@
+[
+ {
+  "n": 1,
+  "pregunta": "En la diapositiva \"La ruta sur\", ¿qué valor aparece en \"Costo estimado\"?",
+  "respuesta": "191"
+ },
+ {
+  "n": 2,
+  "pregunta": "En la diapositiva \"Más puntualidad\", ¿qué valor aparece en \"Responsable\"?",
+  "respuesta": "Celia Yupanqui"
+ },
+ {
+  "n": 3,
+  "pregunta": "En la diapositiva \"Paita\", ¿qué valor aparece en \"Responsable\"?",
+  "respuesta": "Darío Rentería"
+ },
+ {
+  "n": 4,
+  "pregunta": "En la diapositiva \"Lurín\", ¿qué valor aparece en \"Plazo\"?",
+  "respuesta": "87"
+ },
+ {
+  "n": 5,
+  "pregunta": "En la diapositiva \"El Niño\", ¿qué valor aparece en \"Plazo\"?",
+  "respuesta": "169"
+ },
+ {
+  "n": 6,
+  "pregunta": "En la diapositiva \"Los turnos\", ¿qué valor aparece en \"Responsable\"?",
+  "respuesta": "Bruno Cáceda"
+ },
+ {
+  "n": 7,
+  "pregunta": "En la diapositiva \"Los reclamos\", ¿qué valor aparece en \"Responsable\"?",
+  "respuesta": "Darío Rentería"
+ },
+ {
+  "n": 8,
+  "pregunta": "En la diapositiva \"El presupuesto\", ¿qué valor aparece en \"Meta\"?",
+  "respuesta": "97"
+ },
+ {
+  "n": 9,
+  "pregunta": "En la diapositiva \"Primer trimestre\", ¿qué valor aparece en \"Meta\"?",
+  "respuesta": "54"
+ },
+ {
+  "n": 10,
+  "pregunta": "En la diapositiva \"Cuarto trimestre\", ¿qué valor aparece en \"Responsable\"?",
+  "respuesta": "Darío Rentería"
+ }
+]

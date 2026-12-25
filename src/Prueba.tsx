@@ -2,16 +2,19 @@ import React from 'react';
 import {AbsoluteFill, Audio, Sequence, interpolate, staticFile, useCurrentFrame, useVideoConfig} from 'remotion';
 import {FUEGO, HUMO, TINTA} from './estilo';
 import {Cierre, Comparar, Gancho, Proceso, Resultado, Reto, Rondas, Uso, Veredicto} from './escenas';
+import {Comando, Duelo, Examen, GastoCon, GastoSin, Giro, Paginas} from './medicion';
 import {Fondo, Humo, SUAVE, Sonido, Subtitulos} from './piezas';
 import type {Escena, Props, Tipo} from './tipos';
 
 const ESCENAS: Record<Tipo, React.FC<{p: Props; e: Escena}>> = {
   gancho: Gancho, reto: Reto, proceso: Proceso, uso: Uso, comparar: Comparar, rondas: Rondas, veredicto: Veredicto, cierre: Cierre,
+  duelo: Duelo, paginas: Paginas, gastoSin: GastoSin, comando: Comando, gastoCon: GastoCon, examen: Examen, giro: Giro,
   sin: (x) => <Resultado {...x} lado="sin" />,
   con: (x) => <Resultado {...x} lado="con" />,
 };
 const fondoDe = (e: Escena, p: Props) =>
-  ({gancho: HUMO, reto: TINTA, sin: HUMO, proceso: TINTA, con: FUEGO, uso: FUEGO, comparar: TINTA, rondas: FUEGO, veredicto: p.veredicto === 'skill' ? FUEGO : HUMO, cierre: TINTA})[e.tipo];
+  ({gancho: HUMO, reto: TINTA, sin: HUMO, proceso: TINTA, con: FUEGO, uso: FUEGO, comparar: TINTA, rondas: FUEGO, veredicto: p.veredicto === 'skill' ? FUEGO : HUMO, cierre: TINTA,
+    duelo: HUMO, paginas: TINTA, gastoSin: HUMO, comando: TINTA, gastoCon: FUEGO, examen: TINTA, giro: FUEGO})[e.tipo];
 
 /** Lo que hay en pantalla se va hacia arriba antes del corte. */
 const Salida: React.FC<{cuadros: number; ultima: boolean; children: React.ReactNode}> = ({cuadros, ultima, children}) => {

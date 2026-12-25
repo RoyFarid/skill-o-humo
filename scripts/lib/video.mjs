@@ -39,11 +39,11 @@ export function cuandoDice(trozo, frases) {
   return f.desde + (f.texto.toLowerCase().indexOf(trozo.toLowerCase()) / f.texto.length) * (f.hasta - f.desde);
 }
 
-export function armarProps({nombre, meta, reto, guion, con, medidas, audios, clics, rondas}) {
-  const colchon = {comparar: 1, veredicto: 0.8, cierre: 1.4, uso: 0.6, rondas: 1.5};
+export function armarProps({nombre, meta, reto, guion, con, medidas, audios, clics, rondas, medicion}) {
+  const colchon = {comparar: 1, veredicto: 0.8, cierre: 1.4, uso: 0.6, rondas: 1.5, giro: 1, examen: 0.8, paginas: 0.9};
   return {
     nombre, canal: config.canal, repoPublico: config.repoPublico, repoSkill: meta.repo,
-    prompt: reto.prompt, pasos: con.pasos.slice(0, 40), medidas, clics, rondas,
+    prompt: reto.prompt, pasos: con.pasos.slice(0, 40), medidas, clics, rondas, medicion,
     titular: guion.titular, veredicto: guion.veredicto, aFavor: guion.aFavor, enContra: guion.enContra,
     escenas: guion.escenas.map((e, i) => ({
       ...e, audio: `voz/${i}.wav`,
@@ -55,7 +55,7 @@ export function armarProps({nombre, meta, reto, guion, con, medidas, audios, cli
   };
 }
 
-export async function renderizar({dirSkill, dirSalida, props, audios, soloCuadros}) {
+export async function renderizar({dirSkill, dirSalida, props, audios, soloCuadros, extras}) {
   const publico = path.join(dirSalida, 'publico');
   fs.rmSync(publico, {recursive: true, force: true});
   fs.mkdirSync(path.join(publico, 'voz'), {recursive: true});
@@ -65,6 +65,7 @@ export async function renderizar({dirSkill, dirSalida, props, audios, soloCuadro
   if (props.clics.length) fs.copyFileSync(path.join(dirSkill, 'con', 'uso-0.png'), path.join(publico, 'uso-0.png'));
   audios.forEach((a, i) => fs.writeFileSync(path.join(publico, 'voz', `${i}.wav`), a.wav));
   fs.copyFileSync(path.join(RAIZ, 'marca', 'logo.png'), path.join(publico, 'logo.png'));
+  if (extras) fs.cpSync(extras, publico, {recursive: true});
   escribirSonidos(path.join(publico, 'sonidos'));
   guardarJson(path.join(dirSalida, 'props.json'), props);
 

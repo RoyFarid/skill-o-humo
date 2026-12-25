@@ -1,0 +1,104 @@
+{
+ "complejo": {
+  "sin": {
+   "tokens": 52549,
+   "porcentaje": 5.3,
+   "porPagina": 1460,
+   "aciertos": [
+    25,
+    25,
+    25
+   ],
+   "total": 25,
+   "porTipo": {
+    "Texto": [
+     8,
+     8
+    ],
+    "Tablas": [
+     9,
+     9
+    ],
+    "Gráficos": [
+     5,
+     5
+    ],
+    "Escaneados": [
+     3,
+     3
+    ]
+   },
+   "segundos": 13.4
+  },
+  "con": {
+   "tokens": 66609,
+   "porcentaje": 6.7,
+   "porPagina": 1850,
+   "aciertos": [
+    17,
+    17,
+    17
+   ],
+   "total": 25,
+   "porTipo": {
+    "Texto": [
+     8,
+     8
+    ],
+    "Tablas": [
+     9,
+     9
+    ],
+    "Gráficos": [
+     0,
+     5
+    ],
+    "Escaneados": [
+     0,
+     3
+    ]
+   },
+   "segundos": 21.1
+  }
+ },
+ "ligero": {
+  "sin": {
+   "tokens": 42705,
+   "porcentaje": 4.3,
+   "porPagina": 1186,
+   "aciertos": [
+    10,
+    10,
+    10
+   ],
+   "total": 10,
+   "porTipo": {
+    "Texto": [
+     10,
+     10
+    ]
+   },
+   "segundos": 6.8
+  },
+  "con": {
+   "tokens": 8490,
+   "porcentaje": 0.8,
+   "porPagina": 236,
+   "aciertos": [
+    10,
+    10,
+    10
+   ],
+   "total": 10,
+   "porTipo": {
+    "Texto": [
+     10,
+     10
+    ]
+   },
+   "segundos": 9.7
+  }
+ },
+ "extraComplejo": 27,
+ "vecesMenosLigero": 5.0
+}

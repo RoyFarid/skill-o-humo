@@ -10,6 +10,7 @@ Todos te dicen para qué sirve una skill de Claude. Aquí se usa: el mismo promp
 | Prueba | Skill original | Sin skill | Con skill | Veredicto |
 |---|---|---|---|---|
 | [archify](skills/archify) (piloto) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | [captura](skills/archify/sin/captura.png) · [archivo](skills/archify/sin/resultado.html) | [captura](skills/archify/con/captura.png) · [archivo](skills/archify/con/resultado.html) | Skill |
+| [markitdown](skills/markitdown) | [microsoft/markitdown](https://github.com/microsoft/markitdown) | 5.3 % del contexto, 25/25 | 6.7 % del contexto, 17/25 | Humo |
 <!-- /pruebas -->
 
 Cada carpeta de `skills/` trae el prompt (`reto.json`), los dos resultados tal como salieron (`sin/` y `con/`), los pasos que dio Claude (`registro.json`) y el guion del video. Las marcadas como *piloto* se hicieron a mano para probar el formato y no son una comparación aislada.
@@ -52,6 +53,7 @@ npm run tiktok -- tt-a1i/archify --prompt "..."    # tu propio reto
 npm run tiktok -- --cola                           # todo lo que esté en cola.txt
 npm run tiktok -- archify --subir                  # además publica la prueba y sube el video original (enlace en out/archify/enlace.txt)
 npm run enlace -- archify                          # solo sube el video original y da el enlace para Metricool
+npm run medicion -- markitdown                     # video de una prueba que se mide con números
 ```
 
 Para corregir una frase o el veredicto, edita `guion.json` y vuelve a correr: solo se regenera la voz de lo que cambió.

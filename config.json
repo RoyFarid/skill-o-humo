@@ -33,6 +33,15 @@
   "pronunciacion": {
     "Claude": "Clod",
     "Archify": "Árchifai",
-    "HTML": "hache te eme ele"
+    "HTML": "hache te eme ele",
+    "MarkItDown": "Márkit Daun",
+    "Microsoft": "Máicrosoft",
+    "PDF": "pe de efe",
+    "tokens": "tókens",
+    "%": "por ciento",
+    "5.3": "cinco punto tres",
+    "6.7": "seis punto siete",
+    "4.3": "cuatro punto tres",
+    "0.8": "cero punto ocho"
   }
 }

@@ -1,0 +1,100 @@
+{
+  "titular": "¿Cuál es Blender?",
+  "veredicto": "skill",
+  "aFavor": "Mismas medidas, casi la mitad del tiempo",
+  "enContra": "No ahorra tokens: 13 % más",
+  "descripcion": "Claude Opus 5.6 hizo las mismas tres piezas 3D con Blender y con Sculta. Tres corridas por lado y medidas revisadas por un programa. ¿Adivinaste cuál pato era cuál? Los modelos y los números están en el repo del perfil.",
+  "hashtags": [
+    "#claude",
+    "#blender",
+    "#modelado3d",
+    "#inteligenciaartificial",
+    "#impresion3d"
+  ],
+  "escenas": [
+    {
+      "tipo": "adivina",
+      "emocion": "intriga",
+      "voz": "Estos dos patos los modeló Claude. Uno con Blender, y el otro con algo 200 veces más chico. ¿Cuál es cuál?"
+    },
+    {
+      "tipo": "pedido",
+      "emocion": "complicidad",
+      "voz": "Se llama Sculta. A los dos les pedí lo mismo: un engranaje, un soporte para celular, y el pato.",
+      "foco": [
+        {
+          "cuando": "un engranaje"
+        },
+        {
+          "cuando": "un soporte"
+        },
+        {
+          "cuando": "y el pato"
+        }
+      ]
+    },
+    {
+      "tipo": "empate",
+      "emocion": "sorpresa",
+      "voz": "¿Las medidas? ¡Empate! 18 de 18, en los tres intentos.",
+      "foco": [
+        {
+          "cuando": "18 de 18"
+        }
+      ]
+    },
+    {
+      "tipo": "carrera",
+      "emocion": "alegria",
+      "voz": "Pero mira el tiempo. Sculta, ¡menos de 2 minutos! Blender, casi 3 y medio.",
+      "foco": [
+        {
+          "cuando": "menos de 2"
+        }
+      ]
+    },
+    {
+      "tipo": "lineas",
+      "emocion": "sorpresa",
+      "voz": "¡Y casi 5 veces menos código! Mira, esto es todo el engranaje.",
+      "foco": [
+        {
+          "cuando": "5 veces"
+        },
+        {
+          "cuando": "esto es"
+        }
+      ]
+    },
+    {
+      "tipo": "tokens",
+      "emocion": "calma",
+      "voz": "Eso sí, tokens no ahorra. Gastó 13 % más, porque antes tiene que leer su manual.",
+      "foco": [
+        {
+          "cuando": "13 %"
+        }
+      ]
+    },
+    {
+      "tipo": "revela",
+      "emocion": "sorpresa",
+      "voz": "¿Y los patos? El A... ¡era Sculta!",
+      "foco": [
+        {
+          "cuando": "era Sculta"
+        }
+      ]
+    },
+    {
+      "tipo": "veredicto",
+      "emocion": "intriga",
+      "voz": "Entonces... ¿será skill, o será humo? Para piezas así, ¡es una buena skill!"
+    },
+    {
+      "tipo": "cierre",
+      "emocion": "complicidad",
+      "voz": "Los modelos están en el link de mi perfil. ¿Qué le pido ahora?"
+    }
+  ]
+}

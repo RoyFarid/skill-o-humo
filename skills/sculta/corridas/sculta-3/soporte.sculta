@@ -1,0 +1,9 @@
+units("mm")
+_t = 70 * pi / 180
+_c = cos(_t) / sin(_t)
+_h = 5 / sin(_t)
+_y = 20
+_yt = _y + 95 * _c
+_perfil = [(0,0),(90,0),(90,5),(_y+_h,5),(_yt+_h,100),(_yt,100),(_y,5),(5,5),(5,15),(0,15)]
+_ag = cyl(7, 30, segs=96) | rot(70,0,0) | move(0, _y + 35*_c + _h/2, 40)
+soporte = extrude2d(_perfil, -40, 40, plane="yz") | cut(_ag)

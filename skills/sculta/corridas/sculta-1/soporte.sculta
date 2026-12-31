@@ -1,0 +1,11 @@
+units("mm")
+c = cos(70*pi/180)
+s = sin(70*pi/180)
+# cara frontal del respaldo: y = y0 + z*c/s
+y0 = 45
+k = c/s
+t = 5/s
+_perfil = [(0,0),(90,0),(90,5),(y0+t+5*k,5),(y0+t+100*k,100),(y0+100*k,100),(y0+5*k,5),(5,5),(5,15),(0,15)]
+_cuerpo = extrude2d(_perfil, -40, 40, plane="yz")
+_hole = cyl(7, 40, segs=96) | rot(70, 0, 0) | move(0, y0+t/2+40*k, 40)
+soporte = _cuerpo | cut(_hole)

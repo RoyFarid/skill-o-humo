@@ -1,0 +1,27 @@
+{
+ "blender": {
+  "tokens": 30186,
+  "segundos": 208.6,
+  "bytesCodigo": 13587,
+  "medidas": [
+   18,
+   18,
+   18
+  ],
+  "total": 18
+ },
+ "sculta": {
+  "tokens": 34237,
+  "segundos": 118.3,
+  "bytesCodigo": 2876,
+  "medidas": [
+   18,
+   18,
+   18
+  ],
+  "total": 18
+ },
+ "vecesMenosCodigo": 4.7,
+ "tokensExtra": 13,
+ "tiempoMenos": 43
+}

@@ -7,6 +7,11 @@ export function actualizarIndice() {
   const S = path.join(RAIZ, 'skills');
   const filas = fs.readdirSync(S).sort().filter((n) => fs.existsSync(path.join(S, n, 'guion.json'))).map((n) => {
     const [meta0, g0] = ['meta.json', 'guion.json'].map((x) => leerJson(path.join(S, n, x)));
+    if (meta0.duelo === '3d') {
+      const r = leerJson(path.join(S, n, 'resultados.json'));
+      const celda = (t, x) => `${t}: ${Math.round(x.segundos)} s, ${Math.min(...x.medidas)}/${x.total} medidas`;
+      return `| [${n}](skills/${n}) | [${meta0.repo}](https://github.com/${meta0.repo}) | ${celda('Blender', r.blender)} | ${celda(meta0.nombre, r.sculta)} | ${g0.veredicto === 'skill' ? 'Skill' : 'Humo'} |`;
+    }
     if (meta0.tipo === 'medicion') {
       const r = leerJson(path.join(S, n, 'resultados.json')).complejo;
       const celda = (x) => `${x.porcentaje} % del contexto, ${Math.min(...x.aciertos)}/${x.total}`;

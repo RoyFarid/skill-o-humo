@@ -39,11 +39,11 @@ export function cuandoDice(trozo, frases) {
   return f.desde + (f.texto.toLowerCase().indexOf(trozo.toLowerCase()) / f.texto.length) * (f.hasta - f.desde);
 }
 
-export function armarProps({nombre, meta, reto, guion, con, medidas, audios, clics, rondas, medicion}) {
-  const colchon = {comparar: 1, veredicto: 0.8, cierre: 1.4, uso: 0.6, rondas: 1.5, giro: 1, examen: 0.8, paginas: 0.9};
+export function armarProps({nombre, meta, reto, guion, con, medidas, audios, clics, rondas, medicion, duelo3d}) {
+  const colchon = {comparar: 1, veredicto: 0.8, cierre: 1.4, uso: 0.6, rondas: 1.5, giro: 1, examen: 0.8, paginas: 0.9, adivina: 0.5, empate: 0.5, revela: 0.7, lineas: 0.6};
   return {
     nombre, canal: config.canal, repoPublico: config.repoPublico, repoSkill: meta.repo,
-    prompt: reto.prompt, pasos: con.pasos.slice(0, 40), medidas, clics, rondas, medicion,
+    prompt: reto.prompt, pasos: con.pasos.slice(0, 40), medidas, clics, rondas, medicion, duelo3d,
     titular: guion.titular, veredicto: guion.veredicto, aFavor: guion.aFavor, enContra: guion.enContra,
     escenas: guion.escenas.map((e, i) => ({
       ...e, audio: `voz/${i}.wav`,

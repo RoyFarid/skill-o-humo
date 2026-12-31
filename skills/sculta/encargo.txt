@@ -1,0 +1,9 @@
+Modela en 3D estas tres piezas, en milímetros y con Z hacia arriba.
+
+1) engranaje.stl: engranaje recto de 24 dientes, módulo 2, diámetro exterior 52, espesor 10. Agujero central pasante de 12 de diámetro. Además, 6 agujeros pasantes de 6 de diámetro, repartidos por igual en una circunferencia de radio 15. Centrado en el origen en X e Y.
+
+2) soporte.stl: soporte para celular de una sola pieza, imprimible en 3D. Ancho total 80 (en X). Base plana de 5 de espesor y 90 de fondo (Y de 0 a 90), apoyada en Z=0. Labio frontal en el borde Y=0, de 5 de espesor y 15 de alto total (Z de 0 a 15). Respaldo de 5 de espesor y todo el ancho, que nace de la base y sube hasta Z=100, inclinado hacia atrás (hacia +Y) a 70° respecto de la base. Entre el labio y el respaldo debe quedar una separación de al menos 12. El respaldo lleva un agujero circular pasante de 14 de diámetro, perpendicular a él, centrado en X y con su centro a Z=40. Nada debe salirse de Y=90.
+
+3) pato.glb: un pato de hule para la bañera, simpático y reconocible, de 80 de largo total, con cuerpo, cola levantada, cabeza, pico y ojos, y con sus colores en los materiales. Aquí importa que se vea bien.
+
+Las piezas 1 y 2 deben ser cada una un solo sólido cerrado, sin huecos en la malla. Revisa las medidas y mira una imagen de cada pieza; corrige lo que haga falta hasta que estés conforme.

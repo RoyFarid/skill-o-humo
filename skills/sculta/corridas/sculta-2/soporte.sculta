@@ -1,0 +1,13 @@
+units("mm")
+w = 80.0
+a = 70.0 * pi / 180
+yf = 22.0            # cara frontal del respaldo a Z=5 (separacion 17 con el labio)
+k = cos(a) / sin(a)  # avance en Y por mm de altura
+th = 5.0 / sin(a)    # espesor 5 medido en horizontal
+def fy(z) = yf + (z - 5.0) * k
+_perfil = [(0,0),(90,0),(90,5),(yf+th,5),(fy(100)+th,100),(fy(100),100),(yf,5),(5,5),(5,15),(0,15)]
+_hole = cyl(7, 30, segs=128) | rot(-20, 0, 0) | rot(90, 0, 0) | move(0, fy(40) + th/2, 40)
+soporte = extrude2d(_perfil, -w/2, w/2, plane="yz")
+  | cut(_hole)
+  | mat("pla", color=(0.2,0.5,0.75), roughness=0.5)
+features(soporte)

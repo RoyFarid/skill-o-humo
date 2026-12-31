@@ -11,6 +11,7 @@ Todos te dicen para qué sirve una skill de Claude. Aquí se usa: el mismo promp
 |---|---|---|---|---|
 | [archify](skills/archify) (piloto) | [tt-a1i/archify](https://github.com/tt-a1i/archify) | [captura](skills/archify/sin/captura.png) · [archivo](skills/archify/sin/resultado.html) | [captura](skills/archify/con/captura.png) · [archivo](skills/archify/con/resultado.html) | Skill |
 | [markitdown](skills/markitdown) | [microsoft/markitdown](https://github.com/microsoft/markitdown) | 5.3 % del contexto, 25/25 | 6.7 % del contexto, 17/25 | Humo |
+| [sculta](skills/sculta) | [wrong-nebula/sculta](https://github.com/wrong-nebula/sculta) | Blender: 209 s, 18/18 medidas | Sculta: 118 s, 18/18 medidas | Skill |
 <!-- /pruebas -->
 
 Cada carpeta de `skills/` trae el prompt (`reto.json`), los dos resultados tal como salieron (`sin/` y `con/`), los pasos que dio Claude (`registro.json`) y el guion del video. Las marcadas como *piloto* se hicieron a mano para probar el formato y no son una comparación aislada.

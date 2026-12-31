@@ -1,0 +1,12 @@
+{
+  "nombre": "Sculta",
+  "repo": "wrong-nebula/sculta",
+  "commit": "36d0cfe89252ebdfd3bd8918f3783af2e897d275",
+  "version": "0.6.0",
+  "tipo": "medicion",
+  "duelo": "3d",
+  "megas": {
+    "blender": 919,
+    "sculta": 3.4
+  }
+}

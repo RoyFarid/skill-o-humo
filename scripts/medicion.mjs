@@ -7,6 +7,20 @@ import {asegurarVoz, decir} from './lib/voz.mjs';
 import {actualizarIndice} from './lib/indice.mjs';
 import {armarProps, renderizar} from './lib/video.mjs';
 
+function datosPdf(D, r, corridas) {
+  const uno = (x) => ({...x, aciertos: Math.min(...x.aciertos)});
+  const par = (x) => ({sin: uno(x.sin), con: uno(x.con)});
+  const md = fs.readFileSync(path.join(D, 'pdf', 'memoria.md'), 'utf8').split('\n').filter((l) => /^(\| )?NS-\d/.test(l));
+  const preguntas = fs.readFileSync(path.join(D, 'pdf', 'preguntas.txt'), 'utf8').trim().split('\n').map((l) => l.replace(/^\d+\. /, ''));
+  return {...r, complejo: par(r.complejo), ligero: par(r.ligero), modelo: corridas.modelo, corridas: corridas.complejo.con.length, md, preguntas, destacadas: [15, 13, 32]};
+}
+function datos3d(D, r, corridas, meta) {
+  const lee = (l, ...a) => a.map((x) => fs.readFileSync(path.join(D, 'corridas', `${l}-${corridas.corridaDelVideo}`, x), 'utf8')).join('\n');
+  const motor = (x) => ({...x, medidas: Math.min(...x.medidas)});
+  return {...r, blender: motor(r.blender), sculta: motor(r.sculta), megas: meta.megas, modelo: corridas.modelo, corridas: corridas.scultaCorridas.length,
+    codigoBlender: lee('blender', 'piezas.py', 'pato.py'), codigoSculta: lee('sculta', 'pato.sculta'), engranaje: lee('sculta', 'engranaje.sculta')};
+}
+
 const {values: op, positionals: [nombre]} = parseArgs({allowPositionals: true, options: {cuadros: {type: 'string'}}});
 try {
   const D = path.join(RAIZ, 'skills', nombre ?? '');
@@ -19,13 +33,8 @@ try {
   for (const e of guion.escenas) audios.push(await decir(e, path.join(S, 'voz')));
   const faltan = guion.escenas.flatMap((e, i) => (e.foco ?? []).filter((x) => !audios[i].frases.some((q) => q.texto.toLowerCase().includes(x.cuando.toLowerCase()))).map((x) => `${e.tipo}: ${x.cuando}`));
   if (faltan.length) throw new Alto(`focos que no están en la voz: ${faltan.join(', ')}`);
-  const uno = (x) => ({...x, aciertos: Math.min(...x.aciertos)});
-  const par = (x) => ({sin: uno(x.sin), con: uno(x.con)});
-  const md = fs.readFileSync(path.join(D, 'pdf', 'memoria.md'), 'utf8').split('\n').filter((l) => /^(\| )?NS-\d/.test(l));
-  const preguntas = fs.readFileSync(path.join(D, 'pdf', 'preguntas.txt'), 'utf8').trim().split('\n').map((l) => l.replace(/^\d+\. /, ''));
-  const medidas = leerJson(path.join(D, 'capturas.json'));
-  const props = armarProps({nombre: meta.nombre, meta, reto: {prompt: ''}, guion, con: {pasos: []}, medidas, audios, clics: [], rondas: [],
-    medicion: {...r, complejo: par(r.complejo), ligero: par(r.ligero), modelo: corridas.modelo, corridas: corridas.complejo.con.length, md, preguntas, destacadas: [15, 13, 32]}});
+  const base = {nombre: meta.nombre, meta, reto: {prompt: ''}, guion, con: {pasos: []}, medidas: leerJson(path.join(D, 'capturas.json')), audios, clics: [], rondas: []};
+  const props = armarProps({...base, ...(meta.duelo === '3d' ? {duelo3d: datos3d(D, r, corridas, meta)} : {medicion: datosPdf(D, r, corridas)})});
   const comp = await renderizar({dirSkill: D, dirSalida: S, props, audios, extras: path.join(D, 'publico'), soloCuadros: op.cuadros?.split(',').map(Number)});
   fs.writeFileSync(path.join(S, 'descripcion.txt'), `${guion.descripcion}\n\n${guion.hashtags.join(' ')}\n`);
   let t = 0;

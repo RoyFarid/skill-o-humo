@@ -1,0 +1,8 @@
+{
+ "modelo": "Claude Opus 5.6", "fecha": "2026-12-30", "blender": "5.3.1 (bpy)", "sculta": "0.6.0 (npm sculta-3d)",
+ "comoSeMidio": "Cada corrida es un agente nuevo, sin contexto previo y con el mismo encargo. Solo cambia el motor; el lado de Sculta lee primero su skill. tokens = total que reporta el agente al terminar; base = un agente igual que no hace nada, y se resta. Tiempo total del agente, en un equipo de 2 núcleos y sin tarjeta gráfica, con las dos corridas de cada pareja a la vez.",
+ "base": 69954,
+ "blenderCorridas": [{"tokens": 98209, "ms": 270809}, {"tokens": 100140, "ms": 202509}, {"tokens": 104585, "ms": 208648}],
+ "scultaCorridas": [{"tokens": 108067, "ms": 187315}, {"tokens": 104191, "ms": 118310}, {"tokens": 101930, "ms": 107427}],
+ "corridaDelVideo": 2
+}

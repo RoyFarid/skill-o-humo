@@ -1,0 +1,7 @@
+units("mm")
+def ring(n, r) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), 5) for i in range(n)]
+engranaje = gear(24, module=2, h=10, z0=0)
+  | cut(cyl(6, 14, segs=128), at=[(0,0,5)])
+  | cut(cyl(3, 14, segs=64), at=ring(6, 15))
+  | mat("acero", color=(0.62,0.68,0.76), metallic=0.8, roughness=0.3)
+features(engranaje)
